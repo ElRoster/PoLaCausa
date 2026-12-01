@@ -29,5 +29,9 @@ Límites que se mantienen aunque haya autorización:
 - Nunca subir secretos (`.env`, claves de Cloudinary, `DATABASE_URL`, `JWT_SECRET`) al repo.
 - Antes de hacer push, verificar que `npm run build` compila.
 
+## Contexto entre sesiones
+- **Al empezar cada sesión, lee `.claude/ESTADO.md`** (lo último que se trabajó, bloqueos y siguientes pasos).
+- Al terminar una tarea o antes de cerrar/reiniciar, actualízalo con la skill `/contexto`.
+
 ## Exploración de código
 - El proyecto tiene CodeGraph (`.codegraph/`). Prefiere sus herramientas MCP para buscar símbolos, llamadas y dependencias antes de leer archivos completos, para ahorrar tokens.
