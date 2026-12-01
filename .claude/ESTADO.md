@@ -13,13 +13,14 @@ _Última actualización: 2026-12-01 (tarde)_
 - Pendiente de decidir: si TODO el modulo de Contabilidad pasa a ser solo admin (hoy el vendedor aun ve caja diaria/egresos).
 
 ## Render (dos servicios, ambos con despliegue MANUAL)
-- Backend: `srv-da661d0u01pc739b8hl0` · Frontend: `srv-da664crtqb8s739ntb6g`.
+- Backend: `srv-da661d0u01pc739b8hl0` (https://polacausa.onrender.com, /api/health) · Frontend: `srv-da664crtqb8s739ntb6g` (https://polacausa-1.onrender.com).
 - Orden: backend primero (aplica schema.sql en Neon), luego frontend. El push a main NO despliega.
-- Commit bddb3f8 subido el 2026-12-01; el usuario reporto un deploy en verde, pendiente confirmar que AMBOS servicios estan en ese commit.
+- 2026-12-01: ambos desplegados por API en 43affad (incluye bddb3f8) y verificados. Antes estaban en 78119b8 (agosto). La API dice autoDeploy=yes pero los push no dispararon nada: revisar conexion GitHub-Render.
+- La RENDER_API_KEY se pego en el chat: pendiente que el usuario la regenere.
 - Para que Claude despliegue solo: `RENDER_API_KEY` en `.env` de la raiz (ignorado por git).
 
 ## Bloqueos / esperando al usuario
-- Pendiente de recibir: la URL de la API en Render (para verificar deploys) y, si se quiere comparar contra producción, `NEON_DATABASE_URL` en `server/.env` (no por el chat).
+- Pendiente de recibir: si se quiere comparar contra producción, `NEON_DATABASE_URL` en `server/.env` (no por el chat).
 
 ## Siguientes pasos
 1. `docker compose up -d` → `npm run db:migrate` → `npm run db:seed`; verificar la conexión del server con `/api/health`.
