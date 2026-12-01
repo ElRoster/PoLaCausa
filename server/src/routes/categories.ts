@@ -1,9 +1,9 @@
-import { Router } from "express";
+import { asyncRouter } from "../asyncRouter.js";
 import { z } from "zod";
 import { query } from "../db/pool.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
 
-const router = Router();
+const router = asyncRouter();
 
 const categorySchema = z.object({
   name: z.string().min(2, "El nombre debe tener minimo 2 caracteres."),

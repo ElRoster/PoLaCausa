@@ -43,6 +43,13 @@ app.use("/api/sales", salesRoutes);
 app.use("/api/accounting", accountingRoutes);
 app.use("/api/shifts", shiftsRoutes);
 
+// Ultimo recurso: cualquier error no controlado responde 500 en vez de tumbar el servidor.
+app.use((error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error("[PoLa Causa] Error no controlado:", error);
+  if (res.headersSent) return;
+  res.status(500).json({ message: "Ocurrio un error interno. Intenta de nuevo." });
+});
+
 async function ensureDatabaseSchema() {
   const schemaPath = path.resolve("src/db/schema.sql");
   const sql = await fsp.readFile(schemaPath, "utf8");

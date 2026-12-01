@@ -1,9 +1,9 @@
-import { Router } from "express";
+import { asyncRouter } from "../asyncRouter.js";
 import { query } from "../db/pool.js";
 import { requireAuth, requirePermission } from "../middleware/auth.js";
 import type { AuthedRequest } from "../types.js";
 
-const router = Router();
+const router = asyncRouter();
 
 router.use(requireAuth);
 

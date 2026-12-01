@@ -1,12 +1,18 @@
 # Estado del trabajo — PoLa Causa
-_Última actualización: 2026-12-01_
+_Última actualización: 2026-12-01 (tarde)_
 
 ## En curso
-- Conectar la base de datos local (Postgres en Docker) para empezar las optimizaciones y los cambios de seguridad.
+- 2026-12-01 — Paquete de cambios SUBIDO a main (ver git log): logo nuevo con animacion al mantener presionado, venta con un toque (+ deshacer 10 min), orden por tendencia, historial de ventas por usuario y Resumenes en Contabilidad (solo admin), boton "Guardar registros" en el Panel (tabla dashboard_closures), formulario de producto sin SKU/origen con validaciones.
+- Ajustes: logo en disco blanco recortado (sin alterar el PNG); anulacion de ventas solo admin, el vendedor solicita con motivo y el admin valida/rechaza en Contabilidad → Anulaciones (tabla sale_void_requests con foto de la venta).
+- Revision de dinero (2026-12-01): caja por turnos (cada cierre cubre desde el cierre anterior; antes usaba CURRENT_DATE en UTC), cierres inmutables con foto completa, validacion de cierres por admin (Contabilidad → Cierres de caja), conteo ciego para empleados, egresos con origen caja/transferencia, pago de creditos con forma de pago, descuentos solo admin, no anular ventas de cajas cerradas, asyncRouter + manejador de errores (antes un error de BD tumbaba el server). Prueba: scratchpad/test-cash.mjs (19/19 OK).
+- Cambios posteriores (2026-12-01): ventas con pedido + botones de pago (Efectivo/Transferencia/Credito empleado); tendencia se reordena tras cada venta y cada 60s; resumen "mis ventas del turno" (/sales/mine/summary); empleados ven solo sus creditos y SI ven el efectivo esperado en caja (el usuario pidio quitar el conteo ciego).
+- Ultimos ajustes: Guardar registros tambien en Contabilidad (dashboard_closures.scope), alertas de inventario por color, donut de productos estrella, login con humo y explosion estilo papa bomba (marca con mensaje revolucionario, menos enfocada en cerveza), productos sin imagen muestran el logo fijo, login sin credenciales precargadas.
+- Riesgos abiertos (no resueltos, para decidir): egresos de caja de empleados sin aprobacion; credito de empleados sin tope (users.employee_credit no se usa); cambios de stock sin auditoria; pagos de nomina no salen de caja.
+- En produccion, los cierres viejos quedaran como "pendiente de validar" y sin detalle.
+- Datos de prueba locales (generados 2026-12-01 con scratchpad/seed-demo.mjs): 4 categorias, 12 productos, ~90 ventas repartidas en 14 dias, 4 egresos, 1 anulacion pendiente. Usuarios: empleado@prueba.local / Empleado2026! (Laura Empleada, rol Vendedor) y vendedor@prueba.local / Prueba2026!.
+- Pendiente de decidir: si TODO el modulo de Contabilidad pasa a ser solo admin (hoy el vendedor aun ve caja diaria/egresos).
 
 ## Bloqueos / esperando al usuario
-- **Reiniciar Windows de verdad (Inicio → Reiniciar, no "Apagar").** El 2026-12-01 el usuario creyó haber reiniciado, pero `LastBootUpTime` seguía en 2026-11-30 10:42 (probablemente "Apagar" con inicio rápido, que no aplica características nuevas). WSL2 sigue diciendo "virtualización no habilitada". Si tras un reinicio real persiste, activar SVM (AMD-V) en la BIOS/UEFI (CPU Ryzen 7 7735HS).
-- Después del reinicio: abrir Docker Desktop hasta ver "Engine running" y reabrir Claude Code (también activa el MCP de CodeGraph).
 - Pendiente de recibir: la URL de la API en Render (para verificar deploys) y, si se quiere comparar contra producción, `NEON_DATABASE_URL` en `server/.env` (no por el chat).
 
 ## Siguientes pasos
@@ -17,6 +23,7 @@ _Última actualización: 2026-12-01_
 5. Revisión de seguridad y optimizaciones (objetivo principal del usuario).
 
 ## Hecho recientemente
+- 2026-12-01 — Docker + Postgres local funcionando; Cloudinary configurado en server/.env local (cloud mqzdqrhj, ping OK).
 - 2026-12-01 — Creado `server/.env` local (valores de `.env.example` + `JWT_SECRET` aleatorio; Cloudinary vacío). `npm run build` compila OK.
 - 2026-12-01 — CLAUDE.md, skill `/subir-y-desplegar` y CodeGraph (MCP + índice local) (commit 0d210b9).
 - 2026-12-01 — Skill `/contexto` y este archivo de estado.

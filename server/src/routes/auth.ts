@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { Router } from "express";
+import { asyncRouter } from "../asyncRouter.js";
 import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { config } from "../config.js";
@@ -7,7 +7,7 @@ import { query } from "../db/pool.js";
 import { requireAuth } from "../middleware/auth.js";
 import type { AuthedRequest, AuthUser } from "../types.js";
 
-const router = Router();
+const router = asyncRouter();
 
 const loginSchema = z.object({
   email: z.string().min(2),
