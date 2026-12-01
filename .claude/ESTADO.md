@@ -5,7 +5,7 @@ _Última actualización: 2026-12-01_
 - Conectar la base de datos local (Postgres en Docker) para empezar las optimizaciones y los cambios de seguridad.
 
 ## Bloqueos / esperando al usuario
-- **Reiniciar Windows.** "Plataforma de máquina virtual" ya está activada (InstallState=1), pero el equipo no se ha reiniciado desde el 2026-11-30, así que WSL2/Docker no arrancan.
+- **Reiniciar Windows de verdad (Inicio → Reiniciar, no "Apagar").** El 2026-12-01 el usuario creyó haber reiniciado, pero `LastBootUpTime` seguía en 2026-11-30 10:42 (probablemente "Apagar" con inicio rápido, que no aplica características nuevas). WSL2 sigue diciendo "virtualización no habilitada". Si tras un reinicio real persiste, activar SVM (AMD-V) en la BIOS/UEFI (CPU Ryzen 7 7735HS).
 - Después del reinicio: abrir Docker Desktop hasta ver "Engine running" y reabrir Claude Code (también activa el MCP de CodeGraph).
 - Pendiente de recibir: la URL de la API en Render (para verificar deploys) y, si se quiere comparar contra producción, `NEON_DATABASE_URL` en `server/.env` (no por el chat).
 
@@ -17,6 +17,7 @@ _Última actualización: 2026-12-01_
 5. Revisión de seguridad y optimizaciones (objetivo principal del usuario).
 
 ## Hecho recientemente
+- 2026-12-01 — Creado `server/.env` local (valores de `.env.example` + `JWT_SECRET` aleatorio; Cloudinary vacío). `npm run build` compila OK.
 - 2026-12-01 — CLAUDE.md, skill `/subir-y-desplegar` y CodeGraph (MCP + índice local) (commit 0d210b9).
 - 2026-12-01 — Skill `/contexto` y este archivo de estado.
 
