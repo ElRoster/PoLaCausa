@@ -12,6 +12,12 @@ _Última actualización: 2026-12-01 (tarde)_
 - Datos de prueba locales (generados 2026-12-01 con scratchpad/seed-demo.mjs): 4 categorias, 12 productos, ~90 ventas repartidas en 14 dias, 4 egresos, 1 anulacion pendiente. Usuarios: empleado@prueba.local / Empleado2026! (Laura Empleada, rol Vendedor) y vendedor@prueba.local / Prueba2026!.
 - Pendiente de decidir: si TODO el modulo de Contabilidad pasa a ser solo admin (hoy el vendedor aun ve caja diaria/egresos).
 
+## Render (dos servicios, ambos con despliegue MANUAL)
+- Backend: `srv-da661d0u01pc739b8hl0` · Frontend: `srv-da664crtqb8s739ntb6g`.
+- Orden: backend primero (aplica schema.sql en Neon), luego frontend. El push a main NO despliega.
+- Commit bddb3f8 subido el 2026-12-01; el usuario reporto un deploy en verde, pendiente confirmar que AMBOS servicios estan en ese commit.
+- Para que Claude despliegue solo: `RENDER_API_KEY` en `.env` de la raiz (ignorado por git).
+
 ## Bloqueos / esperando al usuario
 - Pendiente de recibir: la URL de la API en Render (para verificar deploys) y, si se quiere comparar contra producción, `NEON_DATABASE_URL` en `server/.env` (no por el chat).
 

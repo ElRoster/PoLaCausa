@@ -7,7 +7,11 @@ Software monolito de ventas e inventario para una tienda de cervezas. Idioma del
 - `server/`: Node + Express + TypeScript (`tsx` en dev, `tsc` → `dist/` en build). Auth con JWT + bcrypt, validación con zod.
 - Base de datos: PostgreSQL. **Producción = Neon Postgres**. Local = Docker (`docker-compose.yml`, puerto `55432`).
 - Imágenes de productos: **Cloudinary** (`server/src/services/images.ts`).
-- Hosting: **Render** (despliegue desde el repo de GitHub `ElRoster/PoLaCausa`, rama `main`).
+- Hosting: **Render**, desde el repo de GitHub `ElRoster/PoLaCausa`, rama `main`, con **dos servicios separados**:
+  - **Backend** (web service, `server/`: `npm run build` → `npm start`). Al arrancar aplica `schema.sql` sobre Neon.
+  - **Frontend** (`client/`: `npm run build` → `client/dist`). `VITE_API_URL` se fija **al compilar**: si cambia la URL del backend hay que redesplegar el front.
+  - **Ninguno tiene auto-deploy**: el push a `main` no publica nada. Cada servicio se despliega **a mano** en Render (Manual Deploy → *Deploy latest commit*), o con su *Deploy Hook* si está configurado (ver la skill `/subir-y-desplegar`).
+  - Orden: primero el **backend** (aplica el esquema y expone los endpoints nuevos), luego el **frontend**.
 - Monorepo con npm workspaces: `npm run dev`, `npm run build`, `npm run db:migrate`, `npm run db:seed` desde la raíz.
 
 ## Base de datos
@@ -19,7 +23,7 @@ Software monolito de ventas e inventario para una tienda de cervezas. Idioma del
 ## Flujo de trabajo autorizado
 El dueño del proyecto autorizó de forma permanente (2026-12-01) a Claude a:
 - Hacer commits y **push a GitHub** de los cambios que hagamos.
-- **Desplegar en Render** (el push a `main` dispara el deploy).
+- **Desplegar en Render** el backend y el frontend (son despliegues manuales e independientes; el push a `main` no despliega).
 - Hacer cambios en la **base de datos Neon** y en **Cloudinary**.
 
 Para cerrar cada cambio usa la skill `/subir-y-desplegar` (`.claude/skills/subir-y-desplegar/SKILL.md`).
